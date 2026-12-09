@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="FB_SpeedLoop" Id="{e984a94d-02e5-480a-861d-d4ca87bde4bc}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_SpeedLoop
+VAR_INPUT
+    nTargetSpeed : DINT;   
+    nActualSpeed : DINT;   // 0x606C
+    rKp          : LREAL;  
+    rTi          : LREAL;  
+    rTs          : LREAL;  
+    rOutMax      : LREAL;  // = drive torque limit 0x6072 [permille]
+    bReset       : BOOL;   // TRUE: no output, integrator cleared (drive not enabled)
+END_VAR
+VAR_OUTPUT
+    rTorque       : LREAL;  
+    rIntegral    : LREAL;  
+END_VAR
+VAR
+    nErr : DINT;          
+    rErr : LREAL;         
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[// Integrate only while the drive applies the torque: otherwise the
+// integrator winds up and the motor overshoots at enable
+IF bReset THEN
+    rIntegral := 0.0;
+    rTorque := 0.0;
+    RETURN;
+END_IF
+
+nErr := nTargetSpeed - nActualSpeed;
+rErr := DINT_TO_LREAL(nErr);
+rTorque := rKp * rErr + rIntegral;
+
+IF rTorque > rOutMax THEN
+    rTorque := rOutMax;
+ELSIF rTorque < -rOutMax THEN
+    rTorque := -rOutMax;
+END_IF
+
+IF rTi > 0.0 AND rTorque > -rOutMax AND rTorque < rOutMax THEN
+    rIntegral := rIntegral + (rKp / rTi) * rErr * rTs;
+END_IF]]></ST>
+    </Implementation>
+    <LineIds Name="FB_SpeedLoop">
+      <LineId Id="69" Count="3" />
+      <LineId Id="74" Count="5" />
+      <LineId Id="81" Count="1" />
+      <LineId Id="9" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

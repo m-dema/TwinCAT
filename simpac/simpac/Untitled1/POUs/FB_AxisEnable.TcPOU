@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="FB_AxisEnable" Id="{bf20419e-4cd7-412b-ba0f-0b28056a52ad}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_AxisEnable
+VAR_INPUT
+    bEnable : BOOL;    
+    bReset  : BOOL;    
+    wStatus : UINT;    // 0x6041
+END_VAR
+VAR_OUTPUT
+    wControl : UINT;   // 0x6040
+    bEnabled : BOOL;
+    bFault   : BOOL;
+END_VAR
+VAR
+    step       : INT := 0;
+    bResetPrev : BOOL;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[bFault := (wStatus AND 16#0008) <> 0;
+
+IF bReset AND NOT bResetPrev THEN
+    wControl := 16#0080;   
+    step := 0;
+ELSIF bFault THEN
+    wControl := 0;
+    step := 0;
+ELSIF NOT bEnable THEN
+    wControl := 0;
+    bEnabled := FALSE;
+    step := 0;
+ELSE
+    CASE step OF
+        0:  wControl := 16#0006;   
+            IF (wStatus AND 16#006F) = 16#0021 THEN step := 1; END_IF
+        1:  wControl := 16#0007;   
+            IF (wStatus AND 16#006F) = 16#0023 THEN step := 2; END_IF
+        2:  wControl := 16#000F;   
+            IF (wStatus AND 16#006F) = 16#0027 THEN bEnabled := TRUE; END_IF
+    END_CASE
+END_IF
+bResetPrev := bReset;]]></ST>
+    </Implementation>
+    <LineIds Name="FB_AxisEnable">
+      <LineId Id="76" Count="21" />
+      <LineId Id="9" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

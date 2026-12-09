@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="ST_AxisIn" Id="{4ece9b35-47a0-41fc-ad19-a47a36edfd34}">
+    <Declaration><![CDATA[TYPE ST_AxisIn :
+STRUCT
+    wStatus   : UINT;     // 0x6041 
+    nVelAct   : DINT;     // 0x606C
+    nPosAct   : DINT;     // 0x6064
+    dwCommTx  : UDINT;    // 0x3500
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

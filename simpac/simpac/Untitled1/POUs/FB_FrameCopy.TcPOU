@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="FB_FrameCopy" Id="{76f81fe3-1bdc-4490-b4e4-1db598cdf688}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_FrameCopy
+VAR_INPUT
+    dwSrc        : UDINT;  // 0x3500
+    nPhaseOffset : INT;   
+END_VAR
+VAR_OUTPUT
+    dwDst        : UDINT;  // 0x3501
+END_VAR
+VAR
+    dwLow  : UDINT;
+    wAngle : WORD;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[dwLow  := dwSrc AND 16#0000FFFF;
+wAngle := UDINT_TO_WORD(SHR(dwSrc, 16)) + INT_TO_WORD(nPhaseOffset);
+dwDst  := DWORD_TO_UDINT(SHL(WORD_TO_DWORD(wAngle), 16)) OR dwLow;]]></ST>
+    </Implementation>
+    <LineIds Name="FB_FrameCopy">
+      <LineId Id="45" Count="1" />
+      <LineId Id="9" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

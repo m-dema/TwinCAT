@@ -1,0 +1,589 @@
+<?xml version="1.0"?>
+<TcSmProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.beckhoff.com/schemas/2012/07/TcSmProject" TcSmVersion="1.0" TcVersion="3.1.4024.50">
+	<DataTypes>
+		<DataType>
+			<Name GUID="{C94C333B-6069-E9E5-DBDB-FBF4D16BEC68}" AutoDeleteType="true">ST_AxisIn</Name>
+			<BitSize>128</BitSize>
+			<SubItem>
+				<Name>wStatus</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000005}">UINT</Type>
+				<Comment><![CDATA[ 0x6041 状态字]]></Comment>
+				<BitSize>16</BitSize>
+				<BitOffs>0</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>nVelAct</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000009}">DINT</Type>
+				<Comment><![CDATA[ 0x606C 速度实际值 [inc/s]]]></Comment>
+				<BitSize>32</BitSize>
+				<BitOffs>32</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>nPosAct</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000009}">DINT</Type>
+				<Comment><![CDATA[ 0x6064 位置实际值 [inc]，备用]]></Comment>
+				<BitSize>32</BitSize>
+				<BitOffs>64</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>dwCommTx</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000008}">UDINT</Type>
+				<Comment><![CDATA[ 0x3500 换向帧实际值（由驱动器 1 发布）]]></Comment>
+				<BitSize>32</BitSize>
+				<BitOffs>96</BitOffs>
+			</SubItem>
+		</DataType>
+		<DataType>
+			<Name GUID="{769F2C6D-C7DE-8526-47F4-5CB12175D09F}" IecBaseType="true" AutoDeleteType="true">ARRAY [1..3] OF ST_AxisIn</Name>
+			<Comment><![CDATA[ 与 PDO 链接的 I/O：System Manager 里 link 到三个 EtherCAT 从站]]></Comment>
+			<BitSize>384</BitSize>
+			<BaseType GUID="{C94C333B-6069-E9E5-DBDB-FBF4D16BEC68}">ST_AxisIn</BaseType>
+			<ArrayInfo>
+				<LBound>1</LBound>
+				<Elements>3</Elements>
+			</ArrayInfo>
+		</DataType>
+		<DataType>
+			<Name GUID="{F006FB63-9B06-F5C8-4FD0-56D2D6060EAE}" AutoDeleteType="true">ST_AxisOut</Name>
+			<BitSize>64</BitSize>
+			<SubItem>
+				<Name>wControl</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000005}">UINT</Type>
+				<Comment><![CDATA[ 0x6040 控制字]]></Comment>
+				<BitSize>16</BitSize>
+				<BitOffs>0</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>nTrqTgt</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000006}">INT</Type>
+				<Comment><![CDATA[ 0x6071 目标转矩 [‰额定电流]]]></Comment>
+				<BitSize>16</BitSize>
+				<BitOffs>16</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>dwCommRx</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000008}">UDINT</Type>
+				<Comment><![CDATA[ 0x3501 换向帧目标值（主站复制）]]></Comment>
+				<BitSize>32</BitSize>
+				<BitOffs>32</BitOffs>
+			</SubItem>
+		</DataType>
+		<DataType>
+			<Name GUID="{6DA05AC0-AEA0-46CF-3030-D7039345F738}" IecBaseType="true" AutoDeleteType="true">ARRAY [1..3] OF ST_AxisOut</Name>
+			<BitSize>192</BitSize>
+			<BaseType GUID="{F006FB63-9B06-F5C8-4FD0-56D2D6060EAE}">ST_AxisOut</BaseType>
+			<ArrayInfo>
+				<LBound>1</LBound>
+				<Elements>3</Elements>
+			</ArrayInfo>
+		</DataType>
+	</DataTypes>
+	<ImageDatas>
+		<ImageData Id="1000">424dd6020000000000003600000028000000100000000e0000000100180000000000a0020000c40e0000c40e00000000000000000000ff00ffff00ffff00ff808080808080808080808080808080808080808080808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000c00000c0ffffffc0c0c0000000c0c0c0000000808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000c00000c0ffffffc0c0c000ffffc0c0c000ffff808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000c00000c0ffffffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000c00000c0ffffffc0c0c0000000c0c0c0000000808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000c00000c0ffffffc0c0c0ff0000c0c0c0ff0000808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000c00000c0ffffffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000c00000c0ffffffc0c0c0000000c0c0c0000000808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000c00000c0ffffffc0c0c00000ffc0c0c00000ff808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000c00000c0ffffffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000c00000c0ffffffc0c0c0000000c0c0c0000000808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000c00000c0ffffffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000c00000c0ffffffc0c0c0008000c0c0c0008000808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0000c00000c0ffffffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ff</ImageData>
+		<ImageData Id="1001">424dd6020000000000003600000028000000100000000e0000000100180000000000a002000000000000000000000000000000000000ff00ffff00ffff00ffff00ffff00ffff00ff808080808080808080808080808080808080808080808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0808080808080808080c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0808080808080808080c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0808080808080808080c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0808080808080808080c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0808080808080808080c0c0c0c0c0c0808080ff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0c0c0c00000ffc0c0c0c0c0c0c0c0c0808080ff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0c0c0c00000ffc0c0c0c0c0c0c0c0c0808080ff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0c0c0c000ff00c0c0c0c0c0c0c0c0c0808080ff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ff</ImageData>
+		<ImageData Id="1002">424dd6020000000000003600000028000000100000000e0000000100180000000000a0020000c40e0000c40e00000000000000000000ff00ffff00ffff00ffff00ffff00ffff00ff808080808080808080808080808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ff00bfffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0c0c0c0c0c0c080808000bfff00bfff00bfff00bfff00bfffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ff00bfffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ff007fff007fff007fff007fff007fff007fffc0c0c0c0c0c0c0c0c0c0c0c0808080ff00ffff00ffff00ffff00ffff00ff</ImageData>
+		<ImageData Id="1003">424de6000000000000007600000028000000100000000e000000010004000000000070000000c40e0000c40e000000000000000000000000000000008000008000000080800080000000800080008080000080808000c0c0c0000000ff0000ff000000ffff00ff000000ff00ff00ffff0000ffffff00000000000000000000000000000000000ff0ff0ff0ff0ff000000000000000000ff0ff0ff0ff0ff0000000000000000009a0ff0ff0ff0ff009a0fa0fa00000000000000000000000ffff33f33fffffffffff33f33fffffffffff33f33fffffff333333f333333fff33333fff33333fff</ImageData>
+		<ImageData Id="1004">424dd6020000000000003600000028000000100000000e0000000100180000000000a002000074120000741200000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffdc8f07ffffffffffffffffffdc8f07ffffffdc8f07ffffffdc8f07ffffffdc8f07ffffffffffffdc8f07ffffffffffffdc8f07ffffffffffffffffffdc8f07ffffffdc8f07ffffffdc8f07ffffffdc8f07ffffffffffffdc8f07ffffffffffffdc8f07ffffffffffffffffffdc8f07ffffffffffffdc8f07ffffffffffffdc8f07ffffffdc8f07ffffffffffffffffffdc8f07dc8f07dc8f07dc8f07dc8f07ffffffdc8f07ffffffdc8f07ffffffdc8f07dc8f07ffffffffffffffffffffffffdc8f07ffffffffffffffffffdc8f07ffffffdc8f07ffffffdc8f07ffffffdc8f07ffffffdc8f07ffffffffffffffffffdc8f07ffffffffffffffffffdc8f07ffffffffffffffffffffffffffffffdc8f07ffffffffffffdc8f07ffffffffffffffffffdc8f07dc8f07dc8f07ffffffffffffffffffffffffffffffffffffdc8f07ffffffffffffdc8f07ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff</ImageData>
+	</ImageDatas>
+	<Project ProjectGUID="{9D8CEED3-22C1-4F24-9207-5BE5DA049BA1}" TargetNetId="5.86.153.82.1.1" ShowHideConfigurations="#x6">
+		<System>
+			<Settings>
+				<Cpu BaseTime="10000"/>
+				<IoIdleTask CycleTime="10000"/>
+			</Settings>
+			<Tasks>
+				<Task Id="5" Priority="20" CycleTime="10000" AmsPort="350" AdtTasks="true" IoAtBegin="true">
+					<Name>PlcTask</Name>
+				</Task>
+			</Tasks>
+		</System>
+		<Plc>
+			<Project GUID="{25ED3B49-2EF9-4603-9C14-1302D9D8171A}" Name="Untitled1" PrjFilePath="Untitled1\Untitled1.plcproj" TmcFilePath="Untitled1\Untitled1.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
+				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="Untitled1\Untitled1.tmc" TmcHash="{8D83ABB8-3F46-D279-155E-8DF303F52536}">
+					<Name>Untitled1 Instance</Name>
+					<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
+					<Vars VarGrpType="1">
+						<Name>PlcTask Inputs</Name>
+						<Var>
+							<Name>MAIN.aAxisIn</Name>
+							<Type GUID="{769F2C6D-C7DE-8526-47F4-5CB12175D09F}">ARRAY [1..3] OF ST_AxisIn</Type>
+						</Var>
+					</Vars>
+					<Vars VarGrpType="2" AreaNo="1">
+						<Name>PlcTask Outputs</Name>
+						<Var>
+							<Name>MAIN.aAxisOut</Name>
+							<Type GUID="{6DA05AC0-AEA0-46CF-3030-D7039345F738}">ARRAY [1..3] OF ST_AxisOut</Type>
+						</Var>
+					</Vars>
+					<Contexts>
+						<Context>
+							<Id>0</Id>
+							<Name>PlcTask</Name>
+							<ManualConfig>
+								<OTCID>#x02010050</OTCID>
+							</ManualConfig>
+							<Priority>20</Priority>
+							<CycleTime>1000000</CycleTime>
+						</Context>
+					</Contexts>
+					<TaskPouOids>
+						<TaskPouOid Prio="20" OTCID="#x08502001"/>
+					</TaskPouOids>
+				</Instance>
+			</Project>
+		</Plc>
+		<Io>
+			<Device Id="1" DevType="111" DevFlags="#x0003" AmsPort="28673" AmsNetId="5.86.153.82.2.1" RemoteName="Dispositivo 1 (EtherCAT)" InfoImageId="2">
+				<Name>Dispositivo 1 (EtherCAT)</Name>
+				<AddressInfo>
+					<Ccat>
+						<Address>-268435456</Address>
+						<Offset>131072</Offset>
+						<Size>8192</Size>
+						<BaseAddr>0</BaseAddr>
+						<BusNo>65535</BusNo>
+						<SlotNo>0</SlotNo>
+					</Ccat>
+				</AddressInfo>
+				<Image Id="1" AddrType="9" ImageType="3">
+					<Name>Immagine di processo</Name>
+				</Image>
+				<Box Id="5" BoxType="9099">
+					<Name>Terminale 5 (EK1200)</Name>
+					<ImageId>1000</ImageId>
+					<EtherCAT PdiType="#x0100" CycleMBoxPollingTime="0" VendorId="#x00000002" ProductCode="#x04b02c52" RevisionNo="#x00001388" InfoDataState="false" PortPhys="49" MaxSlotCount="256" MaxSlotGroupCount="1" SlotPdoIncrement="1" SlotIndexIncrement="16" Type="EK1200-5000 EtherCAT Power supply (2A E-Bus)" Desc="EK1200" PortABoxInfo="#x00ffffff"/>
+					<Box Id="6" BoxType="9099" BoxFlags="#x00000020">
+						<Name>Terminale 6 (EL6070-0033)</Name>
+						<ImageId>1001</ImageId>
+						<EtherCAT SlaveType="2" PdiType="#x0005" MboxDataLinkLayer="true" StateMBoxPolling="true" CycleMBoxPollingTime="0" CoeType="35" FoeType="1" VendorId="#x00000002" ProductCode="#x17b63052" RevisionNo="#x00130021" InfoDataAddr="true" RepeatSupport="true" TimeoutMailbox2="3000" CheckRevisionNoType="3" PortPhys="51" MaxSlotCount="256" MaxSlotGroupCount="1" SlotPdoIncrement="1" SlotIndexIncrement="16" Type="EL6070-0033 1Ch. Licence key terminal, individual licences" Desc="EL6070-0033" PortABoxInfo="#x01000005">
+							<SyncMan>001000012600010001000000300000010001001026010000</SyncMan>
+							<SyncMan>001100012200010002000000300000010001001122010000</SyncMan>
+							<Fmmu>00000000000000000d0800010100000003000000000000000000000000000000</Fmmu>
+							<MBoxUserCmdData>004003000a00000000000000030010000000000000000000000000000000000020f3100502000000010000</MBoxUserCmdData>
+							<CoeProfile ProfileNo="43914121" DisplayName="Licensing"/>
+						</EtherCAT>
+					</Box>
+					<Box Id="7" BoxType="9100" BoxFlags="#x00000020">
+						<Name>Terminale 7 (EL6601)</Name>
+						<ImageId>124</ImageId>
+						<EtherCAT SlaveType="6" PdiType="#x0c08" ExecIo="true" MboxDataLinkLayer="true" StateMBoxPolling="true" CycleMBoxPollingTime="0" CoeType="47" EoeType="1" FoeType="1" VendorId="#x00000002" ProductCode="#x19c93052" RevisionNo="#x00150000" InfoDataAddr="true" PortPhys="51" MaxSlotCount="256" MaxSlotGroupCount="1" SlotPdoIncrement="1" SlotIndexIncrement="16" Type="EL6601 1 Port Switch (Ethernet, CoE)" Desc="EL6601" PortABoxInfo="#x01000006">
+							<SyncMan>0010000426000100010000002a0000040004001026010000</SyncMan>
+							<SyncMan>0014000422000100020000002a0000040004001422010000</SyncMan>
+							<SyncMan>001800002400000003000000000000000000001824010000</SyncMan>
+							<SyncMan>002400002000000004000000000000000000002420010000</SyncMan>
+							<Fmmu>00000000000000000d0800010100000003000000000000000000000000000000</Fmmu>
+							<Fmmu>0000000000000000000000020000000001000000000000000000000000000000</Fmmu>
+							<Fmmu>0000000000000000000000010000000002000000000000000000000000000000</Fmmu>
+							<SwitchPortData>00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000</SwitchPortData>
+							<BootStrapData>00181402141a1402</BootStrapData>
+						</EtherCAT>
+					</Box>
+					<Box Id="8" BoxType="9099">
+						<Name>Terminale 8 (EK1110)</Name>
+						<ImageId>1002</ImageId>
+						<EtherCAT SlaveType="1" PdiType="#x0100" CycleMBoxPollingTime="0" VendorId="#x00000002" ProductCode="#x04562c52" RevisionNo="#x00110000" PortPhys="19" MaxSlotCount="256" MaxSlotGroupCount="1" SlotPdoIncrement="1" SlotIndexIncrement="16" Type="EK1110 EtherCAT extension" Desc="EK1110" PortABoxInfo="#x01000007"/>
+					</Box>
+				</Box>
+				<Box Id="9" BoxType="9099" BoxFlags="#x00000020">
+					<Name>N. box 9 (Compact IO)</Name>
+					<ImageId>1003</ImageId>
+					<EtherCAT SlaveType="2" PdiType="#x0e80" MboxDataLinkLayer="true" StateMBoxPolling="true" Unsupported64BitDc="true" CycleMBoxPollingTime="0" CoeType="51" FoeType="1" VendorId="#x00000f5a" ProductCode="#x00001df5" InfoDataAddr="true" InfoDataDcTimes="true" TimeoutMailbox2="3000" PortPhys="17" MaxSlotCount="256" MaxSlotGroupCount="1" SlotPdoIncrement="1" SlotIndexIncrement="16" Type="Compact IO - 32DIO - 2Axes" Desc="Compact IO" PortABoxInfo="#x01000008">
+						<SyncMan>001080002600010001000000000000008000001026010000</SyncMan>
+						<SyncMan>801080002200010002000000000000008000801022010000</SyncMan>
+						<SyncMan>001110006400010003000000000000001000001164010000</SyncMan>
+						<SyncMan>001d20002000010004000000000000002000001d20010000</SyncMan>
+						<Fmmu>0000000000000000001100020100000001000000000000000000000000000000</Fmmu>
+						<Fmmu>0000000000000000001d00010100000002000000000000000000000000000000</Fmmu>
+						<Fmmu>00000000000000000d0800010100000003000000000000000000000000000000</Fmmu>
+						<BootStrapData>0010800080108000</BootStrapData>
+						<DcData>0003000000000000000000000000000001000000000000000000000000000000</DcData>
+						<DcMode>446353796e633000000000000000000044432053796e633020666f722073796e6368726f6e697a6174696f6e00000000000000000000000000000000000000030100000000000000000000000000000000000000000000000000000000000000</DcMode>
+						<DcMode>467265652d72756e0000000000000000444320756e757365640000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000</DcMode>
+						<Pdo Name="DIO_SREG[15..0]" Index="#x1a00" Flags="#x0010" SyncMan="3">
+							<Entry Name="DIO_SREG[15..0]" Index="#x3000" Sub="#x01">
+								<Type>UINT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="DI_LSW_REG[15..0] - Digital Input DI-16:01 X8" Index="#x1a01" Flags="#x0010" SyncMan="3">
+							<Entry Name="X8 DI-01" Index="#x3100" Sub="#x01">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X8 DI-02" Index="#x3100" Sub="#x02">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X8 DI-03" Index="#x3100" Sub="#x03">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X8 DI-04" Index="#x3100" Sub="#x04">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X8 DI-05" Index="#x3100" Sub="#x05">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X8 DI-06" Index="#x3100" Sub="#x06">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X8 DI-07" Index="#x3100" Sub="#x07">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X8 DI-08" Index="#x3100" Sub="#x08">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X8 DI-09" Index="#x3100" Sub="#x09">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X8 DI-10" Index="#x3100" Sub="#x0a">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X8 DI-11" Index="#x3100" Sub="#x0b">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X8 DI-12" Index="#x3100" Sub="#x0c">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X8 DI-13" Index="#x3100" Sub="#x0d">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X8 DI-14" Index="#x3100" Sub="#x0e">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X8 DI-15" Index="#x3100" Sub="#x0f">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X8 DI-16" Index="#x3100" Sub="#x10">
+								<Type>BIT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="DI_MSW_REG[15..0] - Digital Input DI-32:17 X9" Index="#x1a02" Flags="#x0010" SyncMan="3">
+							<Entry Name="X9 DI-17" Index="#x3200" Sub="#x01">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X9 DI-18" Index="#x3200" Sub="#x02">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X9 DI-19" Index="#x3200" Sub="#x03">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X9 DI-20" Index="#x3200" Sub="#x04">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X9 DI-21" Index="#x3200" Sub="#x05">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X9 DI-22" Index="#x3200" Sub="#x06">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X8 DI-23" Index="#x3200" Sub="#x07">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X9 DI-24" Index="#x3200" Sub="#x08">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X9 DI-25" Index="#x3200" Sub="#x09">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X9 DI-26" Index="#x3200" Sub="#x0a">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X9 DI-27" Index="#x3200" Sub="#x0b">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X9 DI-28" Index="#x3200" Sub="#x0c">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X9 DI-29" Index="#x3200" Sub="#x0d">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X9 DI-30" Index="#x3200" Sub="#x0e">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X9 DI-31" Index="#x3200" Sub="#x0f">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X9 DI-32" Index="#x3200" Sub="#x10">
+								<Type>BIT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="AIO_SREG[15..0]" Index="#x1a03" Flags="#x0010" SyncMan="3">
+							<Entry Name="AIO_SREG[15..0]" Index="#x3000" Sub="#x04">
+								<Type>UINT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="AI_CHV1_REG[15..0]" Index="#x1a04" Flags="#x0010" SyncMan="3">
+							<Entry Name="AI_CHV1_REG[15..0]" Index="#x3000" Sub="#x05">
+								<Type>UINT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="AI_CHV2_REG[15..0]" Index="#x1a05" Flags="#x0010" SyncMan="3">
+							<Entry Name="AI_CHV2_REG[15..0]" Index="#x3000" Sub="#x06">
+								<Type>UINT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="AI_CHC1_REG[15..0]" Index="#x1a06" Flags="#x0010" SyncMan="3">
+							<Entry Name="AI_CHC1_REG[15..0]" Index="#x3000" Sub="#x07">
+								<Type>UINT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="AI_CHC2_REG[15..0]" Index="#x1a07" Flags="#x0010" SyncMan="3">
+							<Entry Name="AI_CHC2_REG[15..0]" Index="#x3000" Sub="#x08">
+								<Type>UINT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="ENC_CH1_STATUS[15..0]" Index="#x1a08" Flags="#x0010" SyncMan="3">
+							<Entry Name="ENC_CH1_STATUS[15..0]" Index="#x3000" Sub="#x09">
+								<Type>UINT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="ENC_CH1_COUNT[15..0]" Index="#x1a09" Flags="#x0010" SyncMan="3">
+							<Entry Name="ENC_CH1_COUNT[15..0]" Index="#x3000" Sub="#x0a">
+								<Type>UINT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="ENC_CH1_LATCH[15..0]" Index="#x1a0a" Flags="#x0010" SyncMan="3">
+							<Entry Name="ENC_CH1_LATCH[15..0]" Index="#x3000" Sub="#x0b">
+								<Type>UINT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="ENC_CH1_TOUCH[15..0]" Index="#x1a0b" Flags="#x0010" SyncMan="3">
+							<Entry Name="ENC_CH1_TOUCH[15..0]" Index="#x3000" Sub="#x0c">
+								<Type>UINT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="ENC_CH2_STATUS[15..0]" Index="#x1a0c" Flags="#x0010" SyncMan="3">
+							<Entry Name="ENC_CH2_STATUS[15..0]" Index="#x3000" Sub="#x0d">
+								<Type>UINT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="ENC_CH2_COUNT[15..0]" Index="#x1a0d" Flags="#x0010" SyncMan="3">
+							<Entry Name="ENC_CH2_COUNT[15..0]" Index="#x3000" Sub="#x0e">
+								<Type>UINT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="ENC_CH2_LATCH[15..0]" Index="#x1a0e" Flags="#x0010" SyncMan="3">
+							<Entry Name="ENC_CH2_LATCH[15..0]" Index="#x3000" Sub="#x0f">
+								<Type>UINT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="ENC_CH2_TOUCH[15..0]" Index="#x1a0f" Flags="#x0010" SyncMan="3">
+							<Entry Name="ENC_CH2_TOUCH[15..0]" Index="#x3000" Sub="#x10">
+								<Type>UINT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="DIO_CREG[15..0]" Index="#x1600" InOut="1" Flags="#x0010" SyncMan="2">
+							<Entry Name="DIO_CREG[15..0]" Index="#x2000" Sub="#x01">
+								<Type>UINT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="DO_LSW_REG[15..0] - Digital Output DO-16:01 X6" Index="#x1601" InOut="1" Flags="#x0010" SyncMan="2">
+							<Entry Name="X6 DO-01" Index="#x2100" Sub="#x01">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X6 DO-02" Index="#x2100" Sub="#x02">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X6 DO-03" Index="#x2100" Sub="#x03">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X6 DO-04" Index="#x2100" Sub="#x04">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X6 DO-05" Index="#x2100" Sub="#x05">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X6 DO-06" Index="#x2100" Sub="#x06">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X6 DO-07" Index="#x2100" Sub="#x07">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X6 DO-08" Index="#x2100" Sub="#x08">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X6 DO-09" Index="#x2100" Sub="#x09">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X6 DO-10" Index="#x2100" Sub="#x0a">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X6 DO-11" Index="#x2100" Sub="#x0b">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X6 DO-12" Index="#x2100" Sub="#x0c">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X6 DO-13" Index="#x2100" Sub="#x0d">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X6 DO-14" Index="#x2100" Sub="#x0e">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X6 DO-15" Index="#x2100" Sub="#x0f">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X6 DO-16" Index="#x2100" Sub="#x10">
+								<Type>BIT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="DO_MSW_REG[15..0] - Digital Output DO-32:17 X7" Index="#x1602" InOut="1" Flags="#x0010" SyncMan="2">
+							<Entry Name="X7 DO-17" Index="#x2200" Sub="#x01">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X7 DO-18" Index="#x2200" Sub="#x02">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X7 DO-19" Index="#x2200" Sub="#x03">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X7 DO-20" Index="#x2200" Sub="#x04">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X7 DO-21" Index="#x2200" Sub="#x05">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X7 DO-22" Index="#x2200" Sub="#x06">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X7 DO-23" Index="#x2200" Sub="#x07">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X7 DO-24" Index="#x2200" Sub="#x08">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X7 DO-25" Index="#x2200" Sub="#x09">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X7 DO-26" Index="#x2200" Sub="#x0a">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X7 DO-27" Index="#x2200" Sub="#x0b">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X7 DO-28" Index="#x2200" Sub="#x0c">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X7 DO-29" Index="#x2200" Sub="#x0d">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X7 DO-30" Index="#x2200" Sub="#x0e">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X7 DO-31" Index="#x2200" Sub="#x0f">
+								<Type>BIT</Type>
+							</Entry>
+							<Entry Name="X7 DO-32" Index="#x2200" Sub="#x10">
+								<Type>BIT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="AIO_CREG[15..0]" Index="#x1603" InOut="1" Flags="#x0010" SyncMan="2">
+							<Entry Name="AIO_CREG[15..0]" Index="#x2000" Sub="#x04">
+								<Type>UINT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="AO_CHV1_REG[15..0]" Index="#x1604" InOut="1" Flags="#x0010" SyncMan="2">
+							<Entry Name="AO_CHV1_REG[15..0]" Index="#x2000" Sub="#x05">
+								<Type>UINT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="AO_CHV2_REG[15..0]" Index="#x1605" InOut="1" Flags="#x0010" SyncMan="2">
+							<Entry Name="AO_CHV2_REG[15..0]" Index="#x2000" Sub="#x06">
+								<Type>UINT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="ENC_CH1_REG[15..0]" Index="#x1606" InOut="1" Flags="#x0010" SyncMan="2">
+							<Entry Name="ENC_CH1_REG[15..0]" Index="#x2000" Sub="#x07">
+								<Type>UINT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="ENC_CH2_REG[15..0]" Index="#x1607" InOut="1" Flags="#x0010" SyncMan="2">
+							<Entry Name="ENC_CH2_REG[15..0]" Index="#x2000" Sub="#x08">
+								<Type>UINT</Type>
+							</Entry>
+						</Pdo>
+					</EtherCAT>
+				</Box>
+				<Box Id="10" BoxType="9099" BoxFlags="#x00000020">
+					<Name>Drive 10 (AxK)</Name>
+					<ImageId>1004</ImageId>
+					<EtherCAT SlaveType="2" PdiType="#x0c05" MboxDataLinkLayer="true" StateMBoxPolling="true" Unsupported64BitDc="true" CycleMBoxPollingTime="0" CoeType="47" EoeType="3" FoeType="1" VendorId="#x00504d43" ProductCode="#x00000003" RevisionNo="#x00000001" InfoDataAddr="true" InfoDataSoeDS401="true" InfoDataDcTimes="true" TimeoutMailbox2="2500" PortPhys="17" MaxSlotCount="256" MaxSlotGroupCount="1" SlotPdoIncrement="1" SlotIndexIncrement="16" Type="AxK servo drive" Desc="AxK" PortABoxInfo="#x01000009">
+						<SyncMan>001000012600010001000000000000000001001026010000</SyncMan>
+						<SyncMan>001100012200010002000000000000000001001122010000</SyncMan>
+						<SyncMan>00120c006400010003000000000000000000001264010000</SyncMan>
+						<SyncMan>80120e002000010004000000000000000000801220010000</SyncMan>
+						<Fmmu>0000000000000000001200020100000001000000000000000000000000000000</Fmmu>
+						<Fmmu>0000000000000000801200010100000002000000000000000000000000000000</Fmmu>
+						<Fmmu>00000000000000000d0800010100000003000000000000000000000000000000</Fmmu>
+						<SwitchPortData>01000000f9010a0a00ffffff01010a0a0000000044726976655f31305f5f41784b5f000000000000000000000000000000000000000000000000000000000000</SwitchPortData>
+						<BootStrapData>0010000200120002</BootStrapData>
+						<SuName>Drives</SuName>
+						<DcData>00030000000000000000000000000000ffff0000000000000000000000000000</DcData>
+						<DcMode>44634d6f6465310000000000000000004443204d6f64652031000000000000000000000000000000000000000000000000000000000000000000000000000003ffff000000000000000000000000000000000000000000000000000000000000</DcMode>
+						<DcMode>467265652d72756e0000000000000000444320756e757365640000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000</DcMode>
+						<Pdo Name="Inputs" Index="#x1a00" Flags="#x0001" SyncMan="3">
+							<Entry Name="ActualPosition" Index="#x6064">
+								<Type>DINT</Type>
+							</Entry>
+							<Entry Name="StatusWord" Index="#x6041">
+								<Type>UINT</Type>
+							</Entry>
+							<Entry Name="Commutation Frame Actual" Index="#x3500">
+								<Type>UDINT</Type>
+							</Entry>
+							<Entry Name="Velocity Actual Value" Index="#x606c">
+								<Type>DINT</Type>
+							</Entry>
+						</Pdo>
+						<Pdo Name="Outputs" Index="#x1600" InOut="1" Flags="#x0001" SyncMan="2">
+							<Entry Name="TargetPosition" Index="#x607a">
+								<Type>DINT</Type>
+							</Entry>
+							<Entry Name="ControlWord" Index="#x6040">
+								<Type>UINT</Type>
+							</Entry>
+							<Entry Name="Commutation Frame" Index="#x3501">
+								<Type>UDINT</Type>
+							</Entry>
+							<Entry Name="Target Torque" Index="#x6071">
+								<Type>INT</Type>
+							</Entry>
+						</Pdo>
+						<CoeProfile ProfileNo="402"/>
+					</EtherCAT>
+				</Box>
+				<EtherCAT DcSyncMode="3" EnableVirtualSwitch="true" MaxSwitchPorts="3" MaxSwitchFrames="140"/>
+			</Device>
+			<Device Id="2" DevType="121">
+				<Name>Dispositivo 2 (NOV-DP-RAM)</Name>
+				<AddressInfo>
+					<Isa>
+						<Address>-267386880</Address>
+						<Size>131072</Size>
+					</Isa>
+				</AddressInfo>
+				<Vars VarGrpType="1" InsertType="1">
+					<Name>Ingressi</Name>
+				</Vars>
+				<Vars VarGrpType="2" InsertType="1">
+					<Name>Uscite</Name>
+				</Vars>
+				<Image Id="4" ImageFlags="#x00000042" AddrType="12" ImageType="5">
+					<Name>Immagine di processo</Name>
+				</Image>
+				<DpRam/>
+			</Device>
+		</Io>
+	</Project>
+	<Mappings>
+		<OwnerA Name="TIPC^Untitled1^Untitled1 Instance">
+			<OwnerB Name="TIID^Dispositivo 1 (EtherCAT)^Drive 10 (AxK)">
+				<Link VarA="PlcTask Inputs^MAIN.aAxisIn[1]^wStatus" VarB="Inputs^StatusWord"/>
+				<Link VarA="PlcTask Inputs^MAIN.aAxisIn[1]^nVelAct" VarB="Inputs^Velocity Actual Value"/>
+				<Link VarA="PlcTask Inputs^MAIN.aAxisIn[1]^nPosAct" VarB="Inputs^ActualPosition"/>
+				<Link VarA="PlcTask Inputs^MAIN.aAxisIn[1]^dwCommTx" VarB="Inputs^Commutation Frame Actual"/>
+				<Link VarA="PlcTask Outputs^MAIN.aAxisOut[1]^wControl" VarB="Outputs^ControlWord"/>
+				<Link VarA="PlcTask Outputs^MAIN.aAxisOut[1]^nTrqTgt" VarB="Outputs^Target Torque"/>
+				<Link VarA="PlcTask Outputs^MAIN.aAxisOut[1]^dwCommRx" VarB="Outputs^Commutation Frame"/>
+			</OwnerB>
+		</OwnerA>
+	</Mappings>
+</TcSmProject>
